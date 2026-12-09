@@ -9,5 +9,37 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261209-001448-795E-CameronQ425ExponentiallyManyMinimalForts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does there exist an infinite family of finite simple graphs of unbounded order whose number of inclusion-minimal forts grows exponentially in the order? More precisely, is there a real number $b>1$ such that for every $N\\in\\mathbb{N}$ there exist $n>N$ and an $n$-vertex graph $G$ with $m(G)\\geq b^n$, where $m(G)$ counts its inclusion-minimal forts?",
+          "title": "Cameron et al., Question 4.25 (first question) on exponentially many minimal forts",
+          "value": "The existence question measures how large the edge set of the minimal-fort hypergraph can become as the graph order increases. Such edges index the constraints in the fort-cover formulation of zero forcing."
+        },
+        "zh": {
+          "statement": "是否存在一族阶数无界的有限简单图，使其按包含关系极小的堡垒数随图阶指数增长？具体而言，是否存在实数 $b>1$，使得对每个 $N\\in\\mathbb{N}$，都存在 $n>N$ 和一张 $n$ 阶图 $G$，满足 $m(G)\\geq b^n$，其中 $m(G)$ 是 $G$ 的极小堡垒数？",
+          "title": "Cameron 等人的问题 4.25 第一问：图可否有指数多个极小堡垒",
+          "value": "本题考察极小堡垒超图的边数随原图阶数增长的规模。这些超边对应零迫数的堡垒覆盖模型中的约束。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Thomas R. Cameron",
+          "Leslie Hogben",
+          "Franklin H. J. Kenter",
+          "Seyed Ahmad Mojallal",
+          "Houston Schuerger"
+        ],
+        "locator": "arXiv:2310.17904v1, §4, p. 16, Question 4.25, first sentence after Corollary 4.24. Recalled in the Summary of Open Questions, p. 19.",
+        "path": "README.md",
+        "prior_credit": "Cameron, Hogben, Kenter, Mojallal, and Schuerger posed the question in v1. Their v3, §4, p. 19 gives the affirmative answer using paths and credits P. Becker, T. R. Cameron, D. Hanley, B. Ong, and J. P. Previte, On the number of minimal forts of a graph, reference [4].",
+        "revision": "dcefc48593d5ca6fb44f08dd48f9e315f2429da4",
+        "sha256": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766"
+      },
+      "state": "preparing",
+      "target_digest": "df7ee472b1c25e0f9d23502d97f32b174a729f9a6a2f02fba82e5334bef15912"
+    }
+  }
 }
