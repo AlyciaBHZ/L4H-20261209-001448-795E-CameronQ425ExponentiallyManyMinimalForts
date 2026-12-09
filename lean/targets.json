@@ -24,6 +24,30 @@
           "value": "本题考察极小堡垒超图的边数随原图阶数增长的规模。这些超边对应零迫数的堡垒覆盖模型中的约束。"
         }
       },
+      "review": {
+        "boundary_cases": "The empty graph cannot witness n > N. A fort is nonempty, so the empty set cannot compete in the strict-subset test for minimality. A graph family can be restricted to large enough orders to absorb a positive constant in a lower bound.",
+        "correspondence": {
+          "conclusion": "Existence of one real b > 1 yielding b^n ≤ m(G) for graphs of arbitrarily large order.",
+          "correspondence": "A labelling enumerates vertices by Fin n and preserves adjacency and the fort cardinalities. From the threshold condition one can select a sequence of graphs with strictly increasing orders. The universal upper bound 2^n supplies the other side of exponential growth.",
+          "definitions": "Fort as the nonempty set characterized by outside neighborhood counts on p. 3. Inclusion-minimal forts are the edges of Definition 2.1. The frozen target counts those edges.",
+          "hypotheses": "The global graph convention on p. 2 is finite, simple, undirected and nonempty. The order requirement n > N guarantees positive order.",
+          "reviewer": "site-review-HIhetO6cnQG1gXRtzgNSk63U-DnqYVGi-LSzuLtfkr0",
+          "scope": "Question 4.25’s first sentence is the frozen proposition. Its second sentence asks for the exact extremal count at each order. The later path family supplies a witness for the first sentence.",
+          "source_statement": "Question 4.25, first sentence, arXiv:2310.17904v1, §4, p. 16, with the reprise on p. 19."
+        },
+        "dependencies": "The frozen Target.lean elaborates with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proposition uses definitions and elementary types and has no solution dependency.",
+        "domains": "Natural orders and thresholds, graphs on Fin n, finite vertex sets, natural subtype cardinalities and a fixed real base.",
+        "evidence": {
+          "audit_sha256": "d500a0f3f42490c836f25e273dc2feec4f82bddc7496509a43b37f8575ae87d7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3c2be9c42f891db19d90ad028c219c4ae5acdf5bf84ed96cdee0f064015973dc"
+        },
+        "nonvacuity": "The base is strictly greater than one, the threshold has no upper bound and all quantification precedes the inequality in the intended order. The all-vertex fort ensures finite positive counts in nonempty graphs.",
+        "preparer": "site-publication-dcefc48593d5ca6fb44f08dd48f9e315f2429da4",
+        "reviewer": "site-review-HIhetO6cnQG1gXRtzgNSk63U-DnqYVGi-LSzuLtfkr0",
+        "source_sha256": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766",
+        "target_digest": "df7ee472b1c25e0f9d23502d97f32b174a729f9a6a2f02fba82e5334bef15912"
+      },
       "source": {
         "authors": [
           "Thomas R. Cameron",
@@ -38,7 +62,7 @@
         "revision": "dcefc48593d5ca6fb44f08dd48f9e315f2429da4",
         "sha256": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "df7ee472b1c25e0f9d23502d97f32b174a729f9a6a2f02fba82e5334bef15912"
     }
   }
