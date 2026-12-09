@@ -1,0 +1,103 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Graphs are finite, simple and undirected, with nonempty vertex sets.",
+      "id": "graph-domain",
+      "lean_fragment": "∀ N : ℕ, ∃ n : ℕ, N < n ∧\n    ∃ G : SimpleGraph (Fin n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fort of $G$ is a nonempty subset $F\\subseteq V(G)$ satisfying $|N_G(v)\\cap F|\\ne 1$ for every $v\\notin F$, where $N_G(v)$ is the open neighborhood of $v$.",
+      "id": "fort",
+      "lean_fragment": "F.Nonempty ∧ ∀ x ∉ F, Nat.card {y : Fin n // y ∈ F ∧ G.Adj x y} ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A fort is inclusion-minimal if every proper subset fails to be a fort.",
+      "id": "minimality",
+      "lean_fragment": "CameronQ425.IsFort G F ∧ ∀ S ⊂ F, ¬ CameronQ425.IsFort G S",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "where $m(G)$ counts its inclusion-minimal forts?",
+      "id": "count",
+      "lean_fragment": "Nat.card {F : Finset (Fin n) // CameronQ425.IsMinimalFort G F}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "is there a real number $b>1$ such that for every $N\\in\\mathbb{N}$ there exist $n>N$ and an $n$-vertex graph $G$ with $m(G)\\geq b^n$, where $m(G)$ counts its inclusion-minimal forts?",
+      "id": "growth",
+      "lean_fragment": "∃ b : ℝ, 1 < b ∧ ∀ N : ℕ, ∃ n : ℕ, N < n ∧\n    ∃ G : SimpleGraph (Fin n), b ^ n ≤ (CameronQ425.minimalFortCount G : ℝ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-dcefc48593d5ca6fb44f08dd48f9e315f2429da4",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses Question 4.25’s existence part with one fixed exponential base and graphs of unbounded order. Becker et al. obtained the Padovan recurrence and an explicit growth formula for paths in arXiv:2404.05963v1, Corollaries 12 and 14. Their Corollary 29 gives a second witness family from windmill graphs.",
+      "credit": "Thomas R. Cameron, Leslie Hogben, Franklin H. J. Kenter, Seyed Ahmad Mojallal, and Houston Schuerger posed the question in arXiv:2310.17904v1 (2023), p. 16. Cameron et al. give the affirmative path answer in v3, p. 19, citing Paul Becker, Thomas R. Cameron, Derek Hanely, Boon Ong, and Joseph P. Previte, Graphs and Combinatorics 41(1), Article 25 (2025), doi:10.1007/s00373-025-02891-z. Hanely is the spelling in the authors’ preprint and the publisher record.",
+      "motivation": "In the fort-cover formulation of zero forcing, the edges of the minimal-fort hypergraph index the covering constraints. Question 4.25 asks how large this collection can grow.",
+      "statement": "Does there exist an infinite family of finite simple graphs of unbounded order whose number of inclusion-minimal forts grows exponentially in the order? More precisely, is there a real number $b>1$ such that for every $N\\in\\mathbb{N}$ there exist $n>N$ and an $n$-vertex graph $G$ with $m(G)\\geq b^n$, where $m(G)$ counts its inclusion-minimal forts?",
+      "title": "Cameron et al., Question 4.25 (first question) on exponentially many minimal forts"
+    },
+    "zh": {
+      "contribution": "Lean 用统一的指数底数和阶数无界的图族表达第 4.25 题的存在性。Becker 等人在 arXiv:2404.05963v1 的推论 12 和 14 给出路径图的 Padovan 递推及增长公式，推论 29 还给出风车图族。",
+      "credit": "Thomas R. Cameron、Leslie Hogben、Franklin H. J. Kenter、Seyed Ahmad Mojallal 和 Houston Schuerger 在 arXiv:2310.17904v1（2023）第 16 页提出此问。v3 第 19 页给出路径图的肯定答案，并引用 Paul Becker、Thomas R. Cameron、Derek Hanely、Boon Ong 和 Joseph P. Previte 的论文（Graphs and Combinatorics 41(1)，第 25 号文章，2025，doi:10.1007/s00373-025-02891-z）。Hanely 为作者预印本及出版社所用拼写。",
+      "motivation": "极小堡垒超图的每条边对应零迫数堡垒覆盖模型的一条约束。问题 4.25 询问这些超边的数量能随图阶增长多快。",
+      "statement": "是否存在一族阶数无界的有限简单图，使其按包含关系极小的堡垒数随图阶指数增长？具体而言，是否存在实数 $b>1$，使得对每个 $N\\in\\mathbb{N}$，都存在 $n>N$ 和一张 $n$ 阶图 $G$，满足 $m(G)\\geq b^n$，其中 $m(G)$ 是 $G$ 的极小堡垒数？",
+      "title": "Cameron 等人的问题 4.25 第一问：图可否有指数多个极小堡垒"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-001448-795E-CameronQ425ExponentiallyManyMinimalForts",
+  "review_scope": {
+    "boundary_cases": "The empty graph cannot witness n > N. A fort is nonempty, so the empty set cannot compete in the strict-subset test for minimality. A graph family can be restricted to large enough orders to absorb a positive constant in a lower bound.",
+    "correspondence": {
+      "conclusion": "Existence of one real b > 1 yielding b^n ≤ m(G) for graphs of arbitrarily large order.",
+      "correspondence": "A labelling enumerates vertices by Fin n and preserves adjacency and the fort cardinalities. From the threshold condition one can select a sequence of graphs with strictly increasing orders. The universal upper bound 2^n supplies the other side of exponential growth.",
+      "definitions": "Fort as the nonempty set characterized by outside neighborhood counts on p. 3. Inclusion-minimal forts are the edges of Definition 2.1. The frozen target counts those edges.",
+      "hypotheses": "The global graph convention on p. 2 is finite, simple, undirected and nonempty. The order requirement n > N guarantees positive order.",
+      "reviewer": "site-review-HIhetO6cnQG1gXRtzgNSk63U-DnqYVGi-LSzuLtfkr0",
+      "scope": "Question 4.25’s first sentence is the frozen proposition. Its second sentence asks for the exact extremal count at each order. The later path family supplies a witness for the first sentence.",
+      "source_statement": "Question 4.25, first sentence, arXiv:2310.17904v1, §4, p. 16, with the reprise on p. 19."
+    },
+    "dependencies": "The frozen Target.lean elaborates with Lean 4.35.0 and Mathlib 56a005855ea17e0b0958f73ec801ae140b0a1679. The proposition uses definitions and elementary types and has no solution dependency.",
+    "domains": "Natural orders and thresholds, graphs on Fin n, finite vertex sets, natural subtype cardinalities and a fixed real base.",
+    "nonvacuity": "The base is strictly greater than one, the threshold has no upper bound and all quantification precedes the inequality in the intended order. The all-vertex fort ensures finite positive counts in nonempty graphs.",
+    "preparer": "site-publication-dcefc48593d5ca6fb44f08dd48f9e315f2429da4",
+    "reviewer": "site-review-HIhetO6cnQG1gXRtzgNSk63U-DnqYVGi-LSzuLtfkr0",
+    "source_sha256": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766",
+    "target_digest": "df7ee472b1c25e0f9d23502d97f32b174a729f9a6a2f02fba82e5334bef15912"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Thomas R. Cameron",
+      "Leslie Hogben",
+      "Franklin H. J. Kenter",
+      "Seyed Ahmad Mojallal",
+      "Houston Schuerger"
+    ],
+    "locator": "arXiv:2310.17904v1, §4, p. 16, Question 4.25, first sentence after Corollary 4.24. Recalled in the Summary of Open Questions, p. 19.",
+    "path": "README.md",
+    "prior_credit": "Cameron, Hogben, Kenter, Mojallal, and Schuerger posed the question in v1. Their v3, §4, p. 19 gives the affirmative answer using paths and credits P. Becker, T. R. Cameron, D. Hanley, B. Ong, and J. P. Previte, On the number of minimal forts of a graph, reference [4].",
+    "revision": "dcefc48593d5ca6fb44f08dd48f9e315f2429da4",
+    "sha256": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766"
+  },
+  "source_digest": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766",
+  "sources": {
+    "README.md": {
+      "sha256": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Basic.Real.Basic\nimport Mathlib.Combinatorics.SimpleGraph.Basic\nimport Mathlib.SetTheory.Cardinal.Finite\n\n/-- A fort is a nonempty vertex set with no outside vertex having exactly one neighbor in it. -/\ndef CameronQ425.IsFort {n : ℕ} (G : SimpleGraph (Fin n)) (F : Finset (Fin n)) : Prop :=\n  F.Nonempty ∧ ∀ x ∉ F, Nat.card {y : Fin n // y ∈ F ∧ G.Adj x y} ≠ 1\n\n/-- Inclusion-minimal forts contain no proper subset that is itself a fort. -/\ndef CameronQ425.IsMinimalFort {n : ℕ} (G : SimpleGraph (Fin n)) (F : Finset (Fin n)) : Prop :=\n  CameronQ425.IsFort G F ∧ ∀ S ⊂ F, ¬ CameronQ425.IsFort G S\n\nnoncomputable def CameronQ425.minimalFortCount {n : ℕ} (G : SimpleGraph (Fin n)) : ℕ :=\n  Nat.card {F : Finset (Fin n) // CameronQ425.IsMinimalFort G F}\n\n/-- Cameron et al., arXiv v1, Question 4.25, first question. -/\ndef wishpool_target_prop : Prop :=\n  ∃ b : ℝ, 1 < b ∧ ∀ N : ℕ, ∃ n : ℕ, N < n ∧\n    ∃ G : SimpleGraph (Fin n), b ^ n ≤ (CameronQ425.minimalFortCount G : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "df7ee472b1c25e0f9d23502d97f32b174a729f9a6a2f02fba82e5334bef15912"
+  },
+  "target_id": "proposition"
+}
