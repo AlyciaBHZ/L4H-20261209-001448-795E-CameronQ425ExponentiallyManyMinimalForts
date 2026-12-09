@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order zero is never a witness. The order one is permitted when N = 0, subject to the growth inequality.",
+      "clause": "graph-domain",
+      "conclusion": "The graph witnesses unbounded orders, with no additional restriction on connectedness or graph structure.",
+      "definitions": "SimpleGraph encodes irreflexive symmetric adjacency. Fin n represents any n-element vertex set up to relabelling.",
+      "dependencies": "Mathlib SimpleGraph, Fin and natural order.",
+      "hypotheses": "The paper assumes finite nonempty vertex sets. N < n gives n ≥ 1 since N is natural.",
+      "nonvacuity": "There are finite simple graphs of every positive order, and each graph of order n can be labelled by Fin n.",
+      "quantifiers": "For every natural threshold N the graph and its order n can be chosen anew.",
+      "scope_and_credit": "Cameron et al., arXiv:2310.17904v1, pp. 2 and 16.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero neighbors and at least two neighbors are permitted. With F equal to the entire nonempty vertex set the outside test is vacuous.",
+      "clause": "fort",
+      "conclusion": "The natural cardinality of the outside vertex’s neighbors in F differs from one.",
+      "definitions": "The subtype consists exactly of vertices in the candidate set adjacent to the outside vertex.",
+      "dependencies": "The subtype of Fin n is finite, so Nat.card has its finite cardinality meaning.",
+      "hypotheses": "F.Nonempty is required and the adjacency relation is the graph adjacency.",
+      "nonvacuity": "The full vertex set is a fort in any graph of positive order. The empty set is excluded.",
+      "quantifiers": "The neighbor test applies to every vertex outside the candidate set.",
+      "scope_and_credit": "Fort definition on p. 3 of arXiv:2310.17904v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty subset is allowed in the quantifier and fails F.Nonempty.",
+      "clause": "minimality",
+      "conclusion": "No strictly smaller set under inclusion is a fort.",
+      "definitions": "Strict inclusion is expressed by the proper-subset relation on Finsets.",
+      "dependencies": "Uses the frozen IsFort and Finset strict inclusion.",
+      "hypotheses": "The candidate is itself a fort.",
+      "nonvacuity": "A finite nonempty family of forts has an inclusion-minimal member.",
+      "quantifiers": "Every strictly contained subset is tested.",
+      "scope_and_credit": "Minimal forts index the edges in Definition 2.1 of arXiv:2310.17904v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The count is at most 2^n. On a complete graph of order at least two it equals the number of unordered vertex pairs.",
+      "clause": "count",
+      "conclusion": "Nat.card returns the total count of minimal forts of the graph.",
+      "definitions": "A Finset represents each vertex subset once. The subtype selects exactly the inclusion-minimal forts.",
+      "dependencies": "Uses the frozen IsMinimalFort and finite subtype cardinality.",
+      "hypotheses": "The ambient vertex type is finite.",
+      "nonvacuity": "At least one minimal fort exists at every positive order.",
+      "quantifiers": "For each graph, the subtype ranges over every Finset of its vertex set.",
+      "scope_and_credit": "Definition 2.1 and the paragraph preceding Question 4.25 in arXiv:2310.17904v1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Arbitrarily large orders suffice. A fixed positive prefactor in a published lower bound can be absorbed by decreasing the base and discarding finitely many orders.",
+      "clause": "growth",
+      "conclusion": "The inequality b^n ≤ m(G) asserts exponential growth along a family of unbounded orders. The subset bound supplies an exponential upper bound.",
+      "definitions": "The exponent is the natural vertex count. The natural number of minimal forts is coerced to the reals.",
+      "dependencies": "Uses Mathlib real arithmetic, natural exponentiation, and minimalFortCount.",
+      "hypotheses": "A witness is a finite nonempty simple graph. Both n > N and the lower bound are imposed.",
+      "nonvacuity": "Unbounded orders give infinitely many graphs up to isomorphism. A base at most one cannot witness the proposition.",
+      "quantifiers": "A single real b greater than one precedes all N. The witnesses n > N and G can depend on N.",
+      "scope_and_credit": "Question 4.25, first sentence, v1 p. 16. The next sentence asks for the exact maximum at each order. The later affirmative path result is credited to Becker et al.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3c2be9c42f891db19d90ad028c219c4ae5acdf5bf84ed96cdee0f064015973dc",
+  "repository": "lean4human/L4H-20261209-001448-795E-CameronQ425ExponentiallyManyMinimalForts",
+  "reviewer_operation": "site-review-HIhetO6cnQG1gXRtzgNSk63U-DnqYVGi-LSzuLtfkr0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript accurately transcribes the mathematical content of the first sentence of Question 4.25. The graph convention, p. 3 fort definition and Definition 2.1 determine the domain and the counted family. The clause anchors cover finiteness, adjacency, nonemptiness, outside neighbors, inclusion minimality, counting, and the single exponential rate along arbitrarily large orders. The count is at most 2^n, and any fixed positive prefactor in an exponential lower bound is absorbed by taking a smaller base greater than one. The second sentence is a distinct request for the exact extremum. The original five proposers and v1 location agree with the byline and source. The affirmative written answer is independently confirmed by Becker et al., arXiv:2404.05963v1, Corollaries 12 and 14.",
+  "source_digest": "10bea7f7ea1cc5958db443cc398f4e09771fc1d8d85237acb5fbe8fc405f1766",
+  "target_id": "proposition"
+}
